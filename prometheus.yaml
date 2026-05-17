@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+
+  # ML inference service
+  - job_name: 'ml_service'
+
+    metrics_path: /metrics
+
+    static_configs:
+      - targets: ['ml-service:8000']
+
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+
+    static_configs:
+      - targets: ['localhost:9090']
+
+

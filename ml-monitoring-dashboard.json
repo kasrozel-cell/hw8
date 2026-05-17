@@ -1,0 +1,35 @@
+{
+  "id": 1,
+  "title": "p95 Латентность инференса vs SLO Target",
+  "type": "timeseries",
+  "gridPos": {
+    "h": 10,
+    "w": 24,
+    "x": 0,
+    "y": 0
+  },
+  "targets": [
+    {
+      "expr": "histogram_quantile(0.95, sum(rate(ml_inference_request_duration_seconds_bucket[5m])) by (le))",
+      "legendFormat": "Фактическая p95 Латентность",
+      "refId": "A"
+    },
+    {
+      "expr": "0.2",
+      "legendFormat": "SLO Target (200ms)",
+      "refId": "B"
+    }
+  ],
+  "fieldConfig": {
+    "defaults": {
+      "unit": "s",
+      "thresholds": {
+        "mode": "absolute",
+        "steps": [
+          { "color": "green", "value": null },
+          { "color": "red", "value": 0.2 }
+        ]
+      }
+    }
+  }
+}
